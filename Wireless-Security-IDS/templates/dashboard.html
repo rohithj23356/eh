@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wireless Security | Threat Detection Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">W</span><div><b>WIRELESS SECURITY</b><small>ASSESSMENT & THREAT DETECTION LAB</small></div></div>
+  <div class="live"><span></span> SIMULATION MODE</div>
+</header>
+<main class="container">
+  <section class="intro">
+    <div><p class="eyebrow">SECURITY OPERATIONS CENTER / LAB 01</p><h1>Wireless Network <em>Threat Monitor</em></h1>
+    <p class="sub">Run controlled synthetic scenarios and observe how the detection engine classifies suspicious activity.</p></div>
+    <button class="btn secondary" onclick="resetLab()">↻ Reset lab</button>
+  </section>
+  <section class="metrics">
+    <article class="metric"><span>MONITORED DEVICES</span><strong id="deviceCount">0</strong><small>Current simulated inventory</small></article>
+    <article class="metric"><span>ACTIVE FINDINGS</span><strong id="alertCount">0</strong><small>From latest scenario</small></article>
+    <article class="metric"><span>SCENARIOS RUN</span><strong id="scanCount">0</strong><small>This session</small></article>
+    <article class="metric"><span>LAB STATUS</span><strong class="status-text">READY</strong><small><i class="green-dot"></i> Local simulation</small></article>
+  </section>
+  <div class="columns">
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">CONTROL CENTER</p><h2>Attack scenario simulator</h2></div><span class="pill">SYNTHETIC DATA</span></div>
+      <p class="hint">Choose a scenario. The lab generates sample events locally and evaluates them with rule-based detection.</p>
+      <div class="scenario-grid">
+        <button class="scenario selected" data-scenario="evil_twin"><b>01</b><span><strong>Evil Twin / Rogue AP</strong><small>Duplicate SSID and BSSID mismatch</small></span><i>›</i></button>
+        <button class="scenario" data-scenario="deauth"><b>02</b><span><strong>Deauthentication burst</strong><small>Abnormally high event count</small></span><i>›</i></button>
+        <button class="scenario" data-scenario="traffic"><b>03</b><span><strong>Suspicious traffic</strong><small>Traffic spike above baseline</small></span><i>›</i></button>
+        <button class="scenario" data-scenario="unknown_device"><b>04</b><span><strong>Unknown device</strong><small>Unapproved client appears</small></span><i>›</i></button>
+        <button class="scenario" data-scenario="weak_security"><b>05</b><span><strong>Weak Wi-Fi security</strong><small>Open network configuration</small></span><i>›</i></button>
+      </div>
+      <button id="runBtn" class="btn primary" onclick="runScenario()">▶ Run selected simulation</button>
+      <p class="disclaimer">No radio traffic is transmitted. All events and devices shown here are simulated.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">DETECTION ENGINE</p><h2>Threat assessment</h2></div><span class="shield">⌑</span></div>
+      <div id="emptyState" class="empty"><div class="empty-icon">⌁</div><b>Awaiting simulation</b><p>Run a scenario to view detection results and risk classification.</p></div>
+      <div id="findings" class="findings"></div>
+    </section>
+  </div>
+  <section class="panel inventory">
+    <div class="panel-head"><div><p class="eyebrow">NETWORK INVENTORY</p><h2>Simulated devices</h2></div><span class="pill muted">LATEST SCENARIO</span></div>
+    <div class="table-wrap"><table><thead><tr><th>DEVICE / SSID</th><th>IP ADDRESS</th><th>MAC / BSSID</th><th>TYPE</th><th>STATUS</th></tr></thead><tbody id="deviceRows"><tr><td colspan="5" class="no-data">No simulated devices yet.</td></tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">EVENT JOURNAL</p><h2>Detection activity</h2></div><span class="pill muted">SESSION LOG</span></div>
+    <div id="eventLog" class="event-log"><p class="no-data">No events recorded.</p></div>
+  </section>
+  <footer>WIRELESS SECURITY LAB <span>Educational prototype · Synthetic data only</span></footer>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
